@@ -1,0 +1,35 @@
+# Mid Feb, May, Aug and Nov, after the brands file their 10-Qs and 10-Ks:
+# pull the new SEC numbers, run the data checks, redo the analysis, and commit.
+# A failed check stops the job before anything is committed, and GitHub emails the repo owner.
+# One-time setup: Settings > Secrets and variables > Actions > New secret, name SEC_CONTACT_EMAIL, value your email.
+name: Quarterly refresh
+
+on:
+  schedule:
+    - cron: "0 13 15 2,5,8,11 *"   # the 15th, 13:00 UTC = 6 AM in Denver
+  workflow_dispatch:                 # "Run workflow" button on the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python get_data.py && python clean.py && python analyze.py && python build_excel.py && python checks.py
+        env:
+          SEC_CONTACT_EMAIL: ${{ secrets.SEC_CONTACT_EMAIL }}
+      - name: Commit the new quarter
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data docs excel
+          if git diff --cached --quiet; then echo "No new filings"; exit 0; fi
+          git commit -m "Quarterly refresh: data through $(tail -n 1 data/quarterly.csv | cut -d, -f2)"
+          git push
