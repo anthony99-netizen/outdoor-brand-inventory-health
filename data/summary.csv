@@ -1,0 +1,7 @@
+brand,ticker,baseline_days,peak_days,peak_quarter,latest_days,latest_quarter,latest_vs_baseline_pct,back_near_baseline_in,warning_quarters,worst_gap_pts,latest_gross_margin_pct
+VF Corp,VFC,107,182,2023Q2,152,2026Q3,42,not yet,7,104,55.9
+Columbia,COLM,155,213,2023Q2,171,2026Q3,10,2024Q2,7,56,52.1
+YETI,YETI,154,205,2022Q3,157,2026Q3,2,2023Q2,5,110,59.6
+Crocs,CROX,87,106,2020Q3,86,2026Q3,-1,2021Q1,5,89,59.4
+Wolverine,WWW,105,173,2023Q2,99,2026Q3,-5,2024Q4,8,105,49.0
+Deckers,DECK,147,153,2022Q4,111,2026Q3,-25,2023Q1,4,70,58.9
