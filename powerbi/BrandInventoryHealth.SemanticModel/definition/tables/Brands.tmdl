@@ -1,0 +1,121 @@
+table Brands
+	lineageTag: 0d290e74-a208-85c5-f106-a9fad66cb71a
+
+	measure 'Change vs 2019' = DIVIDE(SUM(Brands[latest_days]), SUM(Brands[baseline_days])) - 1
+		formatString: 0%
+		lineageTag: 4c8a59b9-2dd3-15e0-644f-9995f2cba3f2
+
+	column brand
+		dataType: string
+		lineageTag: 964a5434-e9d0-eaea-c744-14949199f22b
+		summarizeBy: none
+		sourceColumn: brand
+
+		annotation SummarizationSetBy = User
+
+	column ticker
+		dataType: string
+		lineageTag: 768e30a5-2c61-594f-596f-72ac058bf022
+		summarizeBy: none
+		sourceColumn: ticker
+
+		annotation SummarizationSetBy = User
+
+	column baseline_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 93d363cb-88e0-834c-989e-532c97d23dd5
+		summarizeBy: none
+		sourceColumn: baseline_days
+
+		annotation SummarizationSetBy = User
+
+	column peak_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 1e8a6e4f-9e10-2e3c-6150-b142f41acbd5
+		summarizeBy: none
+		sourceColumn: peak_days
+
+		annotation SummarizationSetBy = User
+
+	column peak_quarter
+		dataType: string
+		lineageTag: 2e0abc3a-663b-97d1-cd86-6016cc8f17e0
+		summarizeBy: none
+		sourceColumn: peak_quarter
+
+		annotation SummarizationSetBy = User
+
+	column latest_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 67dbdffa-c8a5-793d-5df7-9da6a7cb18b5
+		summarizeBy: none
+		sourceColumn: latest_days
+
+		annotation SummarizationSetBy = User
+
+	column latest_quarter
+		dataType: string
+		lineageTag: 2970728e-cbcc-dc8f-c0be-3c4cc1fc6c87
+		summarizeBy: none
+		sourceColumn: latest_quarter
+
+		annotation SummarizationSetBy = User
+
+	column latest_vs_baseline_pct
+		dataType: int64
+		formatString: 0
+		lineageTag: 32154063-811d-2333-cdbc-52c331a4a388
+		summarizeBy: none
+		sourceColumn: latest_vs_baseline_pct
+
+		annotation SummarizationSetBy = User
+
+	column back_near_baseline_in
+		dataType: string
+		lineageTag: 2080b9ba-bbb2-b6c1-cdb2-c47717c7b09d
+		summarizeBy: none
+		sourceColumn: back_near_baseline_in
+
+		annotation SummarizationSetBy = User
+
+	column warning_quarters
+		dataType: int64
+		formatString: 0
+		lineageTag: 8350f5e2-aeba-3d8c-0393-a4a49c1e5ebe
+		summarizeBy: none
+		sourceColumn: warning_quarters
+
+		annotation SummarizationSetBy = User
+
+	column worst_gap_pts
+		dataType: int64
+		formatString: 0
+		lineageTag: 351149b7-9eaa-50b4-ad16-79e709e1bc74
+		summarizeBy: none
+		sourceColumn: worst_gap_pts
+
+		annotation SummarizationSetBy = User
+
+	column latest_gross_margin_pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: 0f79c694-ff93-31a8-9c77-65e1f27339be
+		summarizeBy: none
+		sourceColumn: latest_gross_margin_pct
+
+		annotation SummarizationSetBy = User
+
+	partition Brands = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents(BaseUrl & "data/summary.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"brand", type text}, {"ticker", type text}, {"baseline_days", Int64.Type}, {"peak_days", Int64.Type}, {"peak_quarter", type text}, {"latest_days", Int64.Type}, {"latest_quarter", type text}, {"latest_vs_baseline_pct", Int64.Type}, {"back_near_baseline_in", type text}, {"warning_quarters", Int64.Type}, {"worst_gap_pts", Int64.Type}, {"latest_gross_margin_pct", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

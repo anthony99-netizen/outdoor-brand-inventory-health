@@ -1,0 +1,197 @@
+table Quarterly
+	lineageTag: 6f8f83b4-a735-2f36-ed0a-bd2a25b75f30
+
+	measure 'Days of Inventory' = ```
+			-- Trailing four quarters: average stock / cost of goods sold x 365 (calculated in analysis.sql).
+			-- One brand and quarter = that number; several brands = their simple average.
+			AVERAGE(Quarterly[days_inventory_ttm])
+			```
+		formatString: 0
+		lineageTag: 10439baf-6baa-c11d-620b-ce3af4143d59
+
+	measure 'Inventory Minus Sales Growth' = AVERAGE(Quarterly[inventory_minus_sales_growth])
+		formatString: 0.0%
+		lineageTag: ea3e4413-251e-faac-ffce-ab02365eaba9
+
+	measure 'Latest Quarter' = CALCULATE(MAX(Quarterly[quarter]), REMOVEFILTERS(Quarterly))
+		lineageTag: 39b7ae4c-2147-9e09-8b0d-3c60e3ad0f90
+
+	measure 'Latest Days of Inventory' = ```
+			VAR LastEnd = CALCULATE(MAX(Quarterly[quarter_end]), REMOVEFILTERS(Quarterly[quarter_end], Quarterly[quarter]))
+			RETURN CALCULATE([Days of Inventory], Quarterly[quarter_end] = LastEnd)
+			```
+		formatString: 0
+		lineageTag: aa995614-69af-3130-2e63-c3b1e4990bd1
+
+	measure 'Latest Gap' = ```
+			-- Inventory growth minus sales growth in the newest quarter. Above zero = stock piling up.
+			VAR LastQ = [Latest Quarter]
+			RETURN CALCULATE([Inventory Minus Sales Growth], Quarterly[quarter] = LastQ)
+			```
+		formatString: 0.0%
+		lineageTag: faf71d3e-512a-3681-12d7-63389a841172
+
+	measure 'Brands Building Stock' = ```
+			-- How many brands grew inventory faster than sales in the newest quarter
+			VAR LastQ = [Latest Quarter]
+			RETURN COUNTROWS(FILTER(VALUES(Quarterly[ticker]),
+			    CALCULATE(AVERAGE(Quarterly[inventory_minus_sales_growth]), Quarterly[quarter] = LastQ) > 0)) + 0
+			```
+		formatString: 0
+		lineageTag: 83e92c65-e591-f5df-37f8-883deb482dcc
+
+	column ticker
+		dataType: string
+		lineageTag: cf97f654-8ec6-5780-5f56-c4f083a6513e
+		summarizeBy: none
+		sourceColumn: ticker
+
+		annotation SummarizationSetBy = User
+
+	column brand
+		dataType: string
+		lineageTag: c2ee104a-e645-1286-96f9-0c9f6675e842
+		summarizeBy: none
+		sourceColumn: brand
+
+		annotation SummarizationSetBy = User
+
+	column quarter
+		dataType: string
+		lineageTag: 25576c32-2a86-22d0-16ec-263aae52c7f0
+		summarizeBy: none
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = User
+
+	column quarter_end
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 319bd76d-90a7-2582-b891-06b864532a40
+		summarizeBy: none
+		sourceColumn: quarter_end
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column revenue
+		dataType: double
+		formatString: #,0
+		lineageTag: 35a83bc6-90c8-5549-93ca-3930f299471a
+		summarizeBy: sum
+		sourceColumn: revenue
+
+		annotation SummarizationSetBy = User
+
+	column cogs
+		dataType: double
+		formatString: #,0
+		lineageTag: 51944651-716d-e4a2-0b95-3236e3ce96c9
+		summarizeBy: sum
+		sourceColumn: cogs
+
+		annotation SummarizationSetBy = User
+
+	column inventory
+		dataType: double
+		formatString: #,0
+		lineageTag: ce8737d6-df95-c1f5-bfa5-26646690604c
+		summarizeBy: sum
+		sourceColumn: inventory
+
+		annotation SummarizationSetBy = User
+
+	column gross_margin
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 3582eb4d-5fea-b517-8c1e-5b468cc6b9a7
+		summarizeBy: none
+		sourceColumn: gross_margin
+
+		annotation SummarizationSetBy = User
+
+	column days_inventory
+		dataType: double
+		formatString: 0
+		lineageTag: 54a2f642-d77a-69ad-3889-e98f628bf4f5
+		summarizeBy: none
+		sourceColumn: days_inventory
+
+		annotation SummarizationSetBy = User
+
+	column days_inventory_ttm
+		dataType: double
+		formatString: 0
+		lineageTag: f5ac7941-0b02-35ea-7036-919ee181a461
+		summarizeBy: none
+		sourceColumn: days_inventory_ttm
+
+		annotation SummarizationSetBy = User
+
+	column inventory_turns_ttm
+		dataType: double
+		formatString: 0.0
+		lineageTag: fee6d125-4047-d400-52b8-f163f454bacf
+		summarizeBy: none
+		sourceColumn: inventory_turns_ttm
+
+		annotation SummarizationSetBy = User
+
+	column gross_margin_ttm
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 35c74ba3-cac9-64c8-423e-0667c3ad7e70
+		summarizeBy: none
+		sourceColumn: gross_margin_ttm
+
+		annotation SummarizationSetBy = User
+
+	column revenue_yoy
+		dataType: double
+		formatString: 0.0%
+		lineageTag: fc527136-4852-e690-d76f-b280cb076161
+		summarizeBy: none
+		sourceColumn: revenue_yoy
+
+		annotation SummarizationSetBy = User
+
+	column inventory_yoy
+		dataType: double
+		formatString: 0.0%
+		lineageTag: aaa32750-7eb7-5337-7c3c-977cdf5a1738
+		summarizeBy: none
+		sourceColumn: inventory_yoy
+
+		annotation SummarizationSetBy = User
+
+	column inventory_minus_sales_growth
+		dataType: double
+		formatString: 0.0%
+		lineageTag: f18d17aa-f16a-5f72-1329-b5494feda9ee
+		summarizeBy: none
+		sourceColumn: inventory_minus_sales_growth
+
+		annotation SummarizationSetBy = User
+
+	column data_note
+		dataType: string
+		lineageTag: 32bc24aa-28ba-0b2f-6ea2-656d7b237303
+		summarizeBy: none
+		sourceColumn: data_note
+
+		annotation SummarizationSetBy = User
+
+	partition Quarterly = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents(BaseUrl & "data/metrics.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    NoBlanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, {"revenue", "cogs", "inventory", "gross_margin", "days_inventory", "days_inventory_ttm", "inventory_turns_ttm", "gross_margin_ttm", "revenue_yoy", "inventory_yoy", "inventory_minus_sales_growth", "data_note"}),
+				    Typed = Table.TransformColumnTypes(NoBlanks, {{"ticker", type text}, {"brand", type text}, {"quarter", type text}, {"end", type date}, {"revenue", type number}, {"cogs", type number}, {"inventory", type number}, {"gross_margin", type number}, {"days_inventory", type number}, {"days_inventory_ttm", type number}, {"inventory_turns_ttm", type number}, {"gross_margin_ttm", type number}, {"revenue_yoy", type number}, {"inventory_yoy", type number}, {"inventory_minus_sales_growth", type number}, {"data_note", type text}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"end", "quarter_end"}})
+				in
+				    Renamed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,158 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "name": "420f41092776afb183c2",
+  "position": {
+    "x": 24,
+    "y": 504,
+    "z": 9000,
+    "height": 204,
+    "width": 1232,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Brands"
+                    }
+                  },
+                  "Property": "brand"
+                }
+              },
+              "queryRef": "Brands.brand",
+              "nativeQueryRef": "brand"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Brands"
+                    }
+                  },
+                  "Property": "baseline_days"
+                }
+              },
+              "queryRef": "Brands.baseline_days",
+              "nativeQueryRef": "baseline_days"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Brands"
+                    }
+                  },
+                  "Property": "peak_days"
+                }
+              },
+              "queryRef": "Brands.peak_days",
+              "nativeQueryRef": "peak_days"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Brands"
+                    }
+                  },
+                  "Property": "peak_quarter"
+                }
+              },
+              "queryRef": "Brands.peak_quarter",
+              "nativeQueryRef": "peak_quarter"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Brands"
+                    }
+                  },
+                  "Property": "latest_days"
+                }
+              },
+              "queryRef": "Brands.latest_days",
+              "nativeQueryRef": "latest_days"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Brands"
+                    }
+                  },
+                  "Property": "back_near_baseline_in"
+                }
+              },
+              "queryRef": "Brands.back_near_baseline_in",
+              "nativeQueryRef": "back_near_baseline_in"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Brands"
+                    }
+                  },
+                  "Property": "warning_quarters"
+                }
+              },
+              "queryRef": "Brands.warning_quarters",
+              "nativeQueryRef": "warning_quarters"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Brands"
+                    }
+                  },
+                  "Property": "latest_gross_margin_pct"
+                }
+              },
+              "queryRef": "Brands.latest_gross_margin_pct",
+              "nativeQueryRef": "latest_gross_margin_pct"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Findings by brand (days of inventory; warning quarters = inventory grew 20+ points faster than sales)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "BrandInventoryHealth"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "14d1f0f7-b87e-b279-c2e4-fe35a3b513bc"
+  }
+}

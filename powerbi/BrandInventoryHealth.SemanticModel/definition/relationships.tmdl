@@ -1,0 +1,4 @@
+relationship 122e06ed-3817-b664-05ec-b11f7df5e85e
+	fromColumn: Quarterly.ticker
+	toColumn: Brands.ticker
+

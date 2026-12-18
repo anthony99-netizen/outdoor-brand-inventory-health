@@ -1,0 +1,5 @@
+expression BaseUrl = "https://raw.githubusercontent.com/anthony99-netizen/outdoor-brand-inventory-health/main/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 416708c5-be56-8b38-987e-789446e804a8
+
+	annotation PBI_ResultType = Text
+
