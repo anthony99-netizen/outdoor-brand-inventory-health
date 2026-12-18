@@ -29,7 +29,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Charts and the workbook change a few bytes every run, so only a change in the data counts
+          if git diff --quiet data/quarterly.csv; then echo "No new filings"; exit 0; fi
           git add data docs excel
-          if git diff --cached --quiet; then echo "No new filings"; exit 0; fi
-          git commit -m "Quarterly refresh: data through $(tail -n 1 data/quarterly.csv | cut -d, -f2)"
+          git commit -m "Quarterly refresh: data through $(tail -n 1 data/quarterly.csv | cut -d, -f3)"
           git push
